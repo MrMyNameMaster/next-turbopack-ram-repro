@@ -24,7 +24,7 @@ of RAM within seconds after opening `http://localhost:3000`, caused by an orphan
    }
    ```
 
-   There must be **no** [package.json](cci:7://file:///c:/Users/BobCleaner/Desktop/CoreLab/package.json:0:0-0:0) next to it.
+   There must be **no** `package.json` next to it.
 
 3. Install and start the dev server:
 
@@ -54,14 +54,14 @@ of RAM within seconds after opening `http://localhost:3000`, caused by an orphan
 - The resolver error should be emitted **once**, not in a hot loop.
 - Worker memory should be capped.
 - If `turbopack.root` is set, downstream resolvers (PostCSS / `enhanced-resolve` / file watcher) should honor it — currently they do not fully.
-- Empty / orphan `package-lock.json` files (no sibling [package.json](cci:7://file:///c:/Users/BobCleaner/Desktop/CoreLab/package.json:0:0-0:0)) should not be treated as workspace roots.
+- Empty / orphan `package-lock.json` files (no sibling `package.json`) should not be treated as workspace roots.
 
 ## Workarounds that fix it
 
 Either one:
 
 - **Delete** the orphan `C:\Users\<you>\package-lock.json`.
-- Set `turbopack.root` in [next.config.ts](cci:7://file:///c:/Users/BobCleaner/Desktop/CoreLab/next.config.ts:0:0-0:0):
+- Set `turbopack.root` in `next.config.ts`:
 
   ```ts
   const nextConfig: NextConfig = {
